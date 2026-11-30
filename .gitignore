@@ -1,3 +1,4 @@
 .terraform/
 schema.json
 *.tfstate
+.vscode/settings.json

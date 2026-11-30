@@ -11,7 +11,7 @@ variable "location" {
 }
 
 variable "allocation_method" {
-  type = string
+  type    = string
   default = "Static"
 }
 

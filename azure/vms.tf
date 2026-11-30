@@ -6,8 +6,8 @@ module "azurerm_linux_virtual_machine" {
   resource_group_name = each.value.resource_group_name
   location            = module.azurerm_resource_group[each.value.resource_group_name].location
   size                = each.value.size
-  admin_username      = each.value.admin_username
-  admin_password      = each.value.admin_password
+  admin_username      = var.admin_username
+  admin_password      = var.admin_password
 
   nic_name = "${each.key}-nic1"
 

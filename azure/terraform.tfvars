@@ -88,7 +88,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }
@@ -103,7 +103,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }
@@ -119,7 +119,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }
