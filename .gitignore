@@ -1,4 +1,8 @@
 .terraform/
-schema.json
 *.tfstate
-.vscode/settings.json
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+.vscode/
