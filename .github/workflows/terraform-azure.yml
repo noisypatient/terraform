@@ -42,4 +42,9 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: "true"
+
+          TF_VAR_admin_username: ${{ secrets.VM_ADMIN_USERNAME }}
+          TF_VAR_admin_password: ${{ secrets.VM_ADMIN_PASSWORD }}
+          TF_VAR_azure_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: terraform plan
