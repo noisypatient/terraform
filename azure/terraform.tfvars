@@ -68,12 +68,7 @@ storage_accounts = {
   "storage02" = {
     resource_group_name      = "rg02"
     account_tier             = "Standard"
-    account_replication_type = "GRS"
-  }
-  "storage03" = {
-    resource_group_name      = "rg03"
-    account_tier             = "Standard"
-    account_replication_type = "ZRS"
+    account_replication_type = "LRS"
   }
 }
 
