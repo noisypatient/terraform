@@ -39,6 +39,8 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
       - name: Azure Login
         uses: azure/login@v2
@@ -60,11 +62,12 @@ jobs:
         working-directory: azure
         shell: bash
         run: |
-          if terraform plan -input=false -detailed-exitcode -out=tfplan; then
-            exit_code=0
-          else
-            exit_code=$?
-          fi
+          set +e
+          terraform plan -input=false -detailed-exitcode -out=tfplan
+          exit_code=$?
+          set -e
+
+          echo "Terraform exit code: $exit_code"
 
           if [ "$exit_code" -eq 0 ]; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
@@ -108,6 +111,8 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
       - name: Azure Login
         uses: azure/login@v2
