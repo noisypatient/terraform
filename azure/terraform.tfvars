@@ -68,12 +68,7 @@ storage_accounts = {
   "storage02" = {
     resource_group_name      = "rg02"
     account_tier             = "Standard"
-    account_replication_type = "GRS"
-  }
-  "storage03" = {
-    resource_group_name      = "rg03"
-    account_tier             = "Standard"
-    account_replication_type = "ZRS"
+    account_replication_type = "LRS"
   }
 }
 
@@ -88,7 +83,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }
@@ -103,7 +98,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }
@@ -119,7 +114,7 @@ network_security_groups = {
         access                     = "Allow"
         protocol                   = "Tcp"
         source_port_range          = "*"
-        destination_port_ranges    = ["80","443"]
+        destination_port_ranges    = ["80", "443"]
         source_address_prefix      = "*"
         destination_address_prefix = "*"
       }

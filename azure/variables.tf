@@ -60,8 +60,6 @@ variable "vms" {
     subnet_name                   = string
     private_ip_address_allocation = string
     create_public_ip              = bool
-    admin_username                = string
-    admin_password                = string
     os_disk = object({
       caching              = string
       storage_account_type = string
@@ -73,4 +71,13 @@ variable "vms" {
       version   = string
     })
   }))
+}
+
+variable "admin_username" {
+  type = string
+}
+
+variable "admin_password" {
+  type      = string
+  sensitive = true
 }
