@@ -35,16 +35,17 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform Init
-        working-directory: azure
+        working-directory: xenserver
         run: terraform init -input=false
 
       - name: Terraform Validate
-        working-directory: azure
+        working-directory: xenserver
+
         run: terraform validate
 
       - name: Terraform Plan
         id: plan
-        working-directory: azure
+        working-directory: xenserver
         shell: bash
         run: |
           set +e
@@ -67,7 +68,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
-          path: azure/tfplan
+          path: xenserver/tfplan
           retention-days: 1
 
   apply:
@@ -96,15 +97,15 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform Init
-        working-directory: azure
+        working-directory: xenserver
         run: terraform init -input=false
 
       - name: Download Terraform Plan
         uses: actions/download-artifact@v4
         with:
           name: terraform-plan
-          path: azure
+          path: xenserver
 
       - name: Terraform Apply
-        working-directory: azure
+        working-directory: xenserver
         run: terraform apply -input=false tfplan
