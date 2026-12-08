@@ -40,6 +40,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
+          terraform_version: 1.17.1
           terraform_wrapper: false
 
       - name: Azure Login
@@ -112,6 +113,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
+          terraform_version: 1.17.1
           terraform_wrapper: false
 
       - name: Azure Login
